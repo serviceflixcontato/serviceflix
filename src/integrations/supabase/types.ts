@@ -10,7 +10,7 @@ export type Database = {
   // Allows to automatically instantiate createClient with right options
   // instead of createClient<Database, { PostgrestVersion: 'XX' }>(URL, KEY)
   __InternalSupabase: {
-    PostgrestVersion: "14.17"
+    PostgrestVersion: "17.1"
   }
   public: {
     Tables: {
@@ -27,6 +27,7 @@ export type Database = {
           title: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           amount_cents?: number | null
           created_at?: string
@@ -72,6 +73,7 @@ export type Database = {
           plan_interest: string | null
           property_type: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email: string
@@ -103,7 +105,7 @@ export type Database = {
           cpf_cnpj: string
           created_at: string
           email: string | null
-          fields: Json
+          fields: NonNullable<Json>
           full_name: string
           id: string
           monthly_price_cents: number | null
@@ -118,6 +120,7 @@ export type Database = {
           user_agent: string | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           accept_ip?: string | null
           accepted_at?: string
@@ -126,7 +129,7 @@ export type Database = {
           cpf_cnpj: string
           created_at?: string
           email?: string | null
-          fields?: Json
+          fields?: NonNullable<Json>
           full_name: string
           id?: string
           monthly_price_cents?: number | null
@@ -149,7 +152,7 @@ export type Database = {
           cpf_cnpj?: string
           created_at?: string
           email?: string | null
-          fields?: Json
+          fields?: NonNullable<Json>
           full_name?: string
           id?: string
           monthly_price_cents?: number | null
@@ -181,6 +184,7 @@ export type Database = {
           provider: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           mode?: string
@@ -217,6 +221,7 @@ export type Database = {
           voucher_discount_cents: number
           voucher_id: string | null
         }
+        ComputedFields: never
         Insert: {
           amount_cents: number
           category?: string
@@ -284,6 +289,7 @@ export type Database = {
           slug: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           price_cents?: number | null
@@ -318,6 +324,7 @@ export type Database = {
           registration_status: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           address?: string | null
           address_number?: string | null
@@ -360,6 +367,7 @@ export type Database = {
           reward_cents: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           reward_cents?: number
@@ -397,6 +405,7 @@ export type Database = {
           status: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           address: string
           cnpj?: string | null
@@ -459,6 +468,7 @@ export type Database = {
           user_id: string
           work_order_id: string | null
         }
+        ComputedFields: never
         Insert: {
           caption?: string | null
           created_at?: string
@@ -513,6 +523,7 @@ export type Database = {
           role: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           active?: boolean
           address?: string | null
@@ -569,6 +580,7 @@ export type Database = {
           urgency: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           category?: string
           client_responded_at?: string | null
@@ -657,6 +669,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           activation_requested_at?: string | null
           approval_notes?: string | null
@@ -720,6 +733,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -747,6 +761,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           amount_cents?: number
           balance_cents?: number
@@ -801,6 +816,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           completed_at?: string | null
           created_at?: string
@@ -861,9 +877,18 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
-      generate_contract_code: { Args: never; Returns: string }
-      generate_request_code: { Args: never; Returns: string }
-      generate_voucher_code: { Args: never; Returns: string }
+      generate_contract_code: {
+        Args: Record<PropertyKey, never>
+        Returns: string
+      }
+      generate_request_code: {
+        Args: Record<PropertyKey, never>
+        Returns: string
+      }
+      generate_voucher_code: {
+        Args: Record<PropertyKey, never>
+        Returns: string
+      }
       has_role: {
         Args: {
           _role: Database["public"]["Enums"]["app_role"]
