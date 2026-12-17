@@ -5,6 +5,9 @@
 
 - [x] Contrato assinado é somente leitura: aba Contrato exibe o texto assinado, sem editar nem aceitar de novo.
 - [ ] Configurar credenciais do Mercado Pago (pagamento online).
+- [x] Preparar e testar a publicação Node.js para Hostinger com as imagens incluídas.
+- [ ] Validar funções administrativas fora do Lovable — aguarda decisão sobre manter essas operações no Lovable Cloud ou migração, pois a credencial privilegiada não é exportável.
+- [ ] Confirmar sincronização e republicação na Hostinger — aguarda o status da conexão GitHub e a configuração do aplicativo no painel do usuário.
 - [x] Opção "Mudar de plano": mesmo contrato, novo valor a pagar, contrato segue só leitura.
 - [x] Modo teste simulando pagamento online (sem credenciais do Mercado Pago).
 - [x] Um contrato ativo por cliente; troca de plano só vale após aprovação da equipe.

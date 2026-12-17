@@ -6,6 +6,9 @@
   "scripts": {
     "dev": "vite dev",
     "build": "vite build",
+    "build:hostinger": "vite build",
+    "start": "node .output/server/index.mjs",
+    "test:hosting": "vitest run scripts/hosting-build.test.mjs --maxWorkers=2",
     "build:dev": "vite build --mode development",
     "preview": "vite preview",
     "lint": "eslint .",
