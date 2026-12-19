@@ -5,9 +5,12 @@
 //     React/TanStack dedupe, error logger plugins, and sandbox detection (port/host/strictPort).
 // You can pass additional config via defineConfig({ vite: { ... }, etc... }) if needed.
 import { defineConfig } from "@lovable.dev/vite-tanstack-config";
-import { hostingBuildPlugin } from "./scripts/hosting-build.mjs";
+import { applyHostingEnv, hostingBuildPlugin } from "./scripts/hosting-build.mjs";
 
 const inLovable = process.env["LOVABLE_SANDBOX"] === "1" || !!process.env["DEV_SERVER__PROJECT_PATH"];
+
+// Must run before defineConfig, which reads the public connection values.
+if (!inLovable) applyHostingEnv();
 
 export default defineConfig({
   // Lovable pins its own target; external GitHub deployments need a Node server.

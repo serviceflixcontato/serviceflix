@@ -7,7 +7,7 @@
 - [ ] Configurar credenciais do Mercado Pago (pagamento online).
 - [x] Preparar e testar a publicação Node.js para Hostinger com as imagens incluídas.
 - [ ] Validar funções administrativas fora do Lovable — aguarda decisão sobre manter essas operações no Lovable Cloud ou migração, pois a credencial privilegiada não é exportável.
-- [ ] Confirmar sincronização e republicação na Hostinger — aguarda o status da conexão GitHub e a configuração do aplicativo no painel do usuário.
+- [ ] Confirmar a nova versão em serviceflix.com.br — aguarda a Hostinger reimplantar o último envio do GitHub (ação do usuário no painel, se não for automática).
 - [x] Opção "Mudar de plano": mesmo contrato, novo valor a pagar, contrato segue só leitura.
 - [x] Modo teste simulando pagamento online (sem credenciais do Mercado Pago).
 - [x] Um contrato ativo por cliente; troca de plano só vale após aprovação da equipe.

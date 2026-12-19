@@ -9,4 +9,4 @@
 > the editor, so keep the branch in a working state.
 <!-- LOVABLE:END -->
 
-- External deployments use Nitro's Node server preset and `scripts/hosting-build.mjs` to validate public configuration and include CDN-pointer images; Lovable keeps its platform target to preserve its preview and deployment.
+- External deployments use Nitro's Node server preset; `scripts/hosting-build.mjs` (called before `defineConfig`) replaces invalid host-panel public connection values with the repository `.env` ones and bundles CDN-pointer images, and `src/server.ts` redirects any missing one — a bad panel field or failed download must never block or break a deployment. Lovable keeps its platform target.

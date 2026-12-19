@@ -72,9 +72,9 @@ Este projeto executa páginas e funções no servidor. Use uma aplicação **Nod
 - Publique a pasta `.output` inteira, com `server` e `public`. Ela inclui as imagens referenciadas pelos arquivos `.asset.json`; não publique apenas `dist/client`.
 - O servidor aceita `PORT` e `HOST` fornecidos pela hospedagem. Configure o domínio e HTTPS no painel da Hostinger.
 
-Antes da compilação, configure `VITE_SUPABASE_URL` e `VITE_SUPABASE_PUBLISHABLE_KEY` com os valores públicos reais da conexão Lovable Cloud, sem aspas extras ou expressões `${...}`. O processo agora interrompe a publicação se esses campos estiverem inválidos. Nunca coloque segredos em variáveis `VITE_`.
+Os valores públicos da conexão Lovable Cloud (`VITE_SUPABASE_URL`, `VITE_SUPABASE_PUBLISHABLE_KEY`) já estão no arquivo `.env` do repositório. **Não é preciso preencher esses campos no painel da Hostinger.** Se um campo do painel estiver vazio ou com um texto de exemplo, a compilação e o servidor usam o valor do repositório. Nunca coloque segredos em variáveis `VITE_`.
 
-Na execução, também são necessários `SUPABASE_URL` e `SUPABASE_PUBLISHABLE_KEY`, com os mesmos valores públicos. Não publique `.env` no GitHub nem exponha arquivos de configuração no site. Os valores públicos são incorporados durante a compilação: corrigir uma variável exige uma nova compilação e publicação.
+Se o download de uma imagem falhar durante a compilação, o servidor a redireciona para o endereço original em vez de responder 404.
 
 **Limitação importante:** operações administrativas e de pagamentos existentes também utilizam uma credencial privilegiada de servidor. Essa credencial não está disponível para exportação no Lovable Cloud. Portanto, a publicação Node.js e as imagens não bastam para garantir essas operações fora do Lovable; é necessária uma solução específica para manter essas operações no Lovable Cloud ou uma migração aprovada. Não substitua essa credencial por uma chave pública nem remova verificações de permissão.
 
