@@ -11,6 +11,7 @@ import { Label } from "@/components/ui/label";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { lovable } from "@/integrations/lovable/index";
 import { supabase } from "@/integrations/supabase/client";
+import { hostedGoogleLoginUrl } from "@/lib/hosting-login";
 
 export const Route = createFileRoute("/auth")({
   head: () => ({
@@ -40,8 +41,10 @@ function AuthPage() {
   const navigate = useNavigate();
   const [loading, setLoading] = useState(false);
   const [pendingConfirm, setPendingConfirm] = useState(false);
+  const [externalGoogleLogin, setExternalGoogleLogin] = useState(false);
 
   useEffect(() => {
+    setExternalGoogleLogin(Boolean(hostedGoogleLoginUrl(window.location.hostname)));
     supabase.auth.getSession().then(({ data }) => {
       if (data.session) void navigate({ to: "/painel", replace: true });
     });
@@ -52,17 +55,27 @@ function AuthPage() {
   }, [navigate]);
 
   async function handleGoogle() {
-    setLoading(true);
-    const result = await lovable.auth.signInWithOAuth("google", {
-      redirect_uri: window.location.origin,
-    });
-    if (result.error) {
-      setLoading(false);
-      toast.error("Não foi possível entrar com o Google. Tente novamente.");
+    const hostedLogin = hostedGoogleLoginUrl(window.location.hostname);
+    if (hostedLogin) {
+      window.location.assign(hostedLogin);
       return;
     }
-    if (result.redirected) return;
-    void navigate({ to: "/painel", replace: true });
+    setLoading(true);
+    try {
+      const result = await lovable.auth.signInWithOAuth("google", {
+        redirect_uri: window.location.origin,
+      });
+      if (result.error) {
+        toast.error("Não foi possível entrar com o Google. Tente novamente.");
+        return;
+      }
+      if (result.redirected) return;
+      void navigate({ to: "/painel", replace: true });
+    } catch {
+      toast.error("Não foi possível entrar com o Google. Tente novamente.");
+    } finally {
+      setLoading(false);
+    }
   }
 
   async function handleSignIn(event: React.FormEvent<HTMLFormElement>) {
@@ -144,6 +157,13 @@ function AuthPage() {
           >
             Continuar com Google
           </Button>
+          {externalGoogleLogin ? (
+            <p className="mt-3 text-sm text-muted-foreground">
+              Para entrar com Google, você será levado a serviceflix.lovable.app, o endereço seguro
+              da Serviceflix. Lá, toque novamente em “Continuar com Google”. O acesso por e-mail e
+              senha continua aqui.
+            </p>
+          ) : null}
 
           <div className="my-6 flex items-center gap-3 text-xs uppercase tracking-wider text-muted-foreground">
             <span className="h-px flex-1 bg-border" /> ou <span className="h-px flex-1 bg-border" />
