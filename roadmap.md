@@ -1,6 +1,7 @@
 # Roadmap
 
-- [x] Corrigir o bloqueio do Google no login dos clientes da Hostinger, encaminhando ao acesso da mesma Serviceflix no Lovable sem transferir credenciais.
+- [x] Login com Google dentro do próprio serviceflix.com.br (o cliente volta ao mesmo endereço; nada de enviar ao endereço lovable.app).
+- [ ] Liberar serviceflix.com.br e www na lista de endereços de retorno do login — aguarda o proprietário (Mais → Usuários → Configurações → Avançado).
 - [ ] Confirmar o login com Google e com uma conta real de cliente no domínio atualizado — aguarda a reimplantação da Hostinger e teste do cliente.
 
 - [x] Remover botão "Paguei em dinheiro" da área do cliente (faturas em aberto) — manter "Já paguei por Pix"
